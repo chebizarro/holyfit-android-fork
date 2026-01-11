@@ -46,6 +46,7 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var btnPublish: Button
     private lateinit var btnManageRelays: Button
     private lateinit var tvCurrentRelay: TextView
+    private lateinit var btnViewLogs: Button
 
     private var userHexPubkey: String? = null
     private var signerPackageName: String? = null
@@ -67,7 +68,11 @@ class SettingsActivity : AppCompatActivity() {
         PermissionController.createRequestPermissionResultContract()
     ) { granted ->
         if (granted.contains(HealthConnectUtils.HEALTH_PERMISSION)) {
+            AppLogger.log("SettingsActivity", "Health Connect permission granted")
             syncHealthConnect()
+        } else {
+             AppLogger.log("SettingsActivity", "Health Connect permission denied")
+             Toast.makeText(this, "Permission denied", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -96,6 +101,7 @@ class SettingsActivity : AppCompatActivity() {
         btnPublish = findViewById(R.id.btnPublish)
         btnManageRelays = findViewById(R.id.btnManageRelays)
         tvCurrentRelay = findViewById(R.id.tvCurrentRelay)
+        btnViewLogs = findViewById(R.id.btnViewLogs)
 
         loadNpub()
         loadSignerPackageName()
@@ -103,6 +109,12 @@ class SettingsActivity : AppCompatActivity() {
 
         btnManageRelays.setOnClickListener {
             startActivity(Intent(this, RelayActivity::class.java))
+        }
+
+        btnViewLogs.setOnClickListener {
+            val logIntent = Intent(this, LogActivity::class.java)
+            logIntent.putExtra("log_content", AppLogger.getLogs())
+            startActivity(logIntent)
         }
 
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -165,10 +177,25 @@ class SettingsActivity : AppCompatActivity() {
     }
     
     private fun syncHealthConnect() {
+        if (!HealthConnectUtils.isHealthConnectAvailable(this)) {
+            AppLogger.log("SettingsActivity", "Health Connect not available on this device")
+            Toast.makeText(this, "Health Connect not available", Toast.LENGTH_SHORT).show()
+            return
+        }
+
         lifecycleScope.launch {
-            Toast.makeText(this@SettingsActivity, "Syncing Health Connect...", Toast.LENGTH_SHORT).show()
-            HealthConnectUtils.syncSteps(this@SettingsActivity, forcePublish = false)
-            // No need to call updateLocalStats manually, syncSteps handles it
+            val client = HealthConnectClient.getOrCreate(this@SettingsActivity)
+            val granted = client.permissionController.getGrantedPermissions()
+            
+            if (granted.contains(HealthConnectUtils.HEALTH_PERMISSION)) {
+                AppLogger.log("SettingsActivity", "Starting Health Connect sync...")
+                Toast.makeText(this@SettingsActivity, "Syncing Health Connect...", Toast.LENGTH_SHORT).show()
+                HealthConnectUtils.syncSteps(this@SettingsActivity, forcePublish = false)
+            } else {
+                AppLogger.log("SettingsActivity", "Requesting Health Connect permissions...")
+                Toast.makeText(this@SettingsActivity, "Requesting permissions...", Toast.LENGTH_SHORT).show()
+                requestHealthConnectLauncher.launch(setOf(HealthConnectUtils.HEALTH_PERMISSION))
+            }
         }
     }
 
@@ -279,6 +306,12 @@ class SettingsActivity : AppCompatActivity() {
     private fun loadSignerPackageName() {
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         signerPackageName = prefs.getString("signer_package", null)
+        
+        // Migration: Fix incorrect package name from previous versions
+        if (signerPackageName == "com.greenart7c3.nostrsigner") {
+            signerPackageName = "com.greenart7c3.nostr.signer"
+            prefs.edit().putString("signer_package", signerPackageName).apply()
+        }
     }
 
     private fun saveNpub() {

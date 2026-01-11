@@ -91,6 +91,7 @@
                 android:layout_height="wrap_content"
                 android:text="Sign &amp; Publish Now"
                 app:icon="@mipmap/ic_launcher"
+                app:iconTint="@null"
                 android:layout_marginBottom="24dp" />
 
             <com.google.android.material.divider.MaterialDivider
@@ -171,6 +172,14 @@
                 android:gravity="center"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="24dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnViewLogs"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="View Application Logs"
+                android:layout_marginTop="8dp" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
