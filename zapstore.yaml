@@ -1,0 +1,39 @@
+# Zapstore Configuration
+# See https://zapstore.dev for more information
+
+identifier: com.scuba323.holyfit
+name: Holy Fit
+summary: Track your steps and sync to Nostr.
+description: |
+  Holy Fit is a minimalist Android application that tracks your daily steps 
+  and anchors that data to the Nostr network.
+  
+  Features:
+  - Real-time tracking of steps.
+  - Nostr Integration (Kind 30078).
+  - Flexible syncing (broadcast steps count).
+  - Home screen widget support.
+  - Privacy first: signed by your own keys.
+
+repository: https://git.vanderwarker.family/wellbeing/holyfit-android
+release_repository: https://git.vanderwarker.family/wellbeing/holyfit-android/releases
+homepage: https://holyfit.scuba323.com
+
+icon: metadata/com.scuba323.holyfit/en-US/icon.png
+images:
+  - metadata/com.scuba323.holyfit/en-US/images/phoneScreenshots/1.png
+  - metadata/com.scuba323.holyfit/en-US/images/phoneScreenshots/2.png
+  - metadata/com.scuba323.holyfit/en-US/images/phoneScreenshots/3.png
+  - metadata/com.scuba323.holyfit/en-US/images/phoneScreenshots/4.png
+  - metadata/com.scuba323.holyfit/en-US/images/phoneScreenshots/5.png
+
+tags: nostr android health fitness tracker
+license: Beerware
+
+# Using Blossom servers for potential asset hosting/caching
+blossom_servers:
+  - https://cdn.zapstore.dev
+  - https://blossom.vanderwarker.family
+
+assets:
+  - "build/outputs/apk/release/.*.apk"
