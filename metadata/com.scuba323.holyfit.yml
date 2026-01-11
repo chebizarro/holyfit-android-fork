@@ -15,5 +15,5 @@ WebSite: https://holyfit.scuba323.com
 
 AutoUpdateMode: Version %v
 UpdateCheckMode: Tags
-CurrentVersion: '0.0.1'
-CurrentVersionCode: 1
+CurrentVersion: '0.0.2'
+CurrentVersionCode: 2
