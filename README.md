@@ -50,3 +50,5 @@ Holy Fit uses Health Connect to track your steps.
 ## License
 
 This project is licensed under the Beerware License.
+
+<a href="https://zapstore.dev/apps/naddr1qvzqqqr7pvpzp7peldn3gkv2wgeap8dag2hc9nyhs8g04ft5wnccgxhepdwfxzfeqq2xxmmd9eekxatzvyenyvewdphkc7txd96qt9dn8l"> <img src="https://blossom.vanderwarker.family/38e24d2f72ce39b02bde5699ae82343f7543697f12be6d67a51e29c7702118f9.png" alt="Get it on Zapstore" width="200" /> </a>
