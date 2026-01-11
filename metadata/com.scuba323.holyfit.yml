@@ -1,0 +1,19 @@
+Categories:
+  - Health & Fitness
+License: Beerware
+SourceCode: https://git.vanderwarker.family/wellbeing/holyfit-android
+Summary: Track your steps and sync to Nostr.
+Description: |-
+  Holy Fit tracks your daily steps and allows you to publish the count to Nostr relays.
+  It supports syncing with Health Connect and uses the Amber signing app for secure event signing.
+
+  NIP-44 is optional, and will hide you from leaderboards :)
+
+RepoType: git
+Repo: https://git.vanderwarker.family/wellbeing/holyfit-android
+WebSite: https://holyfit.scuba323.com
+
+AutoUpdateMode: Version %v
+UpdateCheckMode: Tags
+CurrentVersion: '0.0.1'
+CurrentVersionCode: 1

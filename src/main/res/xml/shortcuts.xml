@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="sync_stats"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_sync_short"
+        android:shortcutLongLabel="@string/shortcut_sync_long">
+        <intent
+            android:action="com.scuba323.holyfit.ACTION_SYNC_STATS"
+            android:targetPackage="com.scuba323.holyfit"
+            android:targetClass="com.scuba323.holyfit.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="sign_publish"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_sign_short"
+        android:shortcutLongLabel="@string/shortcut_sign_long">
+        <intent
+            android:action="com.scuba323.holyfit.ACTION_SIGN_PUBLISH"
+            android:targetPackage="com.scuba323.holyfit"
+            android:targetClass="com.scuba323.holyfit.MainActivity" />
+    </shortcut>
+</shortcuts>

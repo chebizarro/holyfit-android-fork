@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Holy Fit</string>
+    <string name="shortcut_sync_short">Sync</string>
+    <string name="shortcut_sync_long">Sync Steps</string>
+    <string name="shortcut_sign_short">Sign</string>
+    <string name="shortcut_sign_long">Sign &amp; Publish</string>
+</resources>

@@ -1,0 +1,88 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.0'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.20"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+
+android {
+    namespace 'com.scuba323.holyfit'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.scuba323.holyfit"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "0.0.1"
+    }
+
+    signingConfigs {
+        release {
+            // Explicitly enable both signature versions for maximum compatibility
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+    }
+
+    // Load keystore properties
+    def keystorePropertiesFile = rootProject.file("keystore.properties")
+    if (keystorePropertiesFile.exists()) {
+        def props = new Properties()
+        props.load(new FileInputStream(keystorePropertiesFile))
+        
+        android.signingConfigs.release.storeFile = file(props['storeFile'])
+        android.signingConfigs.release.storePassword = props['storePassword']
+        android.signingConfigs.release.keyAlias = props['keyAlias']
+        android.signingConfigs.release.keyPassword = props['keyPassword']
+    } else {
+        // FAIL HARD: Do not allow a release build without signing config
+        // This prevents the "unsigned jar" error by ensuring we know about the missing file immediately.
+        println "⚠️  WARNING: keystore.properties not found. Release build will fail signing."
+    }
+
+    buildTypes {
+        release {
+            // FORCE the signing config. 
+            // If the properties above weren't loaded, this will cause a build error 
+            // instead of silently producing an unsigned APK.
+            signingConfig signingConfigs.release
+            
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.work:work-runtime-ktx:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'fr.acinq.secp256k1:secp256k1-kmp:0.13.0'
+    implementation 'androidx.health.connect:connect-client:1.1.0-alpha07'
+}
