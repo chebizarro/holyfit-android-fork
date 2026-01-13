@@ -15,7 +15,7 @@
 
     <queries>
         <!-- Explicitly query for Amber -->
-        <package android:name="com.greenart7c3.nostr.signer" />
+        <package android:name="com.greenart7c3.nostrsigner" />
         <!-- Also query for ANY app that handles the signer protocol (Fix for Android 11+) -->
         <intent>
             <action android:name="android.intent.action.VIEW" />

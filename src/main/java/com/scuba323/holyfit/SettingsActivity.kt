@@ -307,9 +307,9 @@ class SettingsActivity : AppCompatActivity() {
         val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         signerPackageName = prefs.getString("signer_package", null)
         
-        // Migration: Fix incorrect package name from previous versions
-        if (signerPackageName == "com.greenart7c3.nostrsigner") {
-            signerPackageName = "com.greenart7c3.nostr.signer"
+        // Fix incorrect package name from previous versions if it was set to the one with dots
+        if (signerPackageName == "com.greenart7c3.nostr.signer") {
+            signerPackageName = "com.greenart7c3.nostrsigner"
             prefs.edit().putString("signer_package", signerPackageName).apply()
         }
     }
