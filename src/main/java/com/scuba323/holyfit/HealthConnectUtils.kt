@@ -129,7 +129,7 @@ object HealthConnectUtils {
     private fun attemptSilentSync(context: Context, steps: Int, dateStr: String) {
         val mainPrefs = context.getSharedPreferences("StepMonitorPrefs", Context.MODE_PRIVATE)
         val npub = mainPrefs.getString("npub", null) ?: return
-        val signerPackage = mainPrefs.getString("signer_package", "com.greenart7c3.nostr.signer")
+        val signerPackage = mainPrefs.getString("signer_package", "com.greenart7c3.nostrsigner")
         val shouldEncrypt = mainPrefs.getBoolean("encrypt_content", false)
         
         val lastSyncTime = mainPrefs.getLong("last_background_sync_time", 0)

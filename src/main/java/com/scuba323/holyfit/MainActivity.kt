@@ -115,6 +115,10 @@ class MainActivity : AppCompatActivity() {
                 startActivity(signIntent)
                 intent.action = null
             }
+            "com.scuba323.holyfit.ACTION_SYNC_STATS" -> {
+                fetchHealthConnectData()
+                intent.action = null
+            }
         }
     }
 

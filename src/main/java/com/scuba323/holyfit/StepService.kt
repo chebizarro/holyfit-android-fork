@@ -35,7 +35,6 @@ class StepService : Service(), SensorEventListener {
 
     override fun onCreate() {
         super.onCreate()
-        createNotificationChannels()
         startForeground(1, createNotification("Syncing stats..."))
         
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
@@ -107,17 +106,5 @@ class StepService : Service(), SensorEventListener {
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
             .build()
-    }
-
-    private fun createNotificationChannels() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val manager = getSystemService(NotificationManager::class.java)
-            val mainChannel = NotificationChannel(
-                CHANNEL_ID,
-                "Holy Fit Service",
-                NotificationManager.IMPORTANCE_LOW
-            )
-            manager.createNotificationChannel(mainChannel)
-        }
     }
 }

@@ -1,6 +1,9 @@
 package com.scuba323.holyfit
 
 import android.app.Application
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.os.Build
 import androidx.work.*
 import com.google.android.material.color.DynamicColors
 import java.util.*
@@ -10,7 +13,29 @@ class HolyFitApp : Application() {
     override fun onCreate() {
         super.onCreate()
         DynamicColors.applyToActivitiesIfAvailable(this)
+        createNotificationChannels()
         scheduleDailySync()
+    }
+
+    private fun createNotificationChannels() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val manager = getSystemService(NotificationManager::class.java)
+            
+            val monitorChannel = NotificationChannel(
+                "StepMonitorChannel",
+                "Holy Fit Monitor",
+                NotificationManager.IMPORTANCE_LOW
+            )
+            
+            val syncChannel = NotificationChannel(
+                "StepSyncChannel",
+                "Holy Fit Sync",
+                NotificationManager.IMPORTANCE_HIGH
+            )
+            
+            manager.createNotificationChannel(monitorChannel)
+            manager.createNotificationChannel(syncChannel)
+        }
     }
 
     private fun scheduleDailySync() {
